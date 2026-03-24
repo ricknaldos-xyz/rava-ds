@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: lab(13.0536% -10.7839 -5.5266);
+  --color-foreground: #E9EDF2;
+  --color-accent: #26E994;
+  --color-accent-hover: #1FD685;
+  --color-dark: #0A1114;
+  --color-secondary: #114549;
+  --color-grey: lab(13.0536% -10.7839 -5.5266);
+  --color-muted: #9BA9B6;
+  --font-sans: var(--font-golos), "Golos Text", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-golos), "Golos Text", ui-monospace, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 10px;
+  background: lab(13.0536% -10.7839 -5.5266);
+}
+
+
+body {
+  font-family: var(--font-golos), "Golos Text", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: normal;
+  color: #E9EDF2;
+  background: lab(13.0536% -10.7839 -5.5266);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.nav-menu-link:hover {
+  color: #26E994 !important;
+}
+
+/* ===== Animations ===== */
+@keyframes seq {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+/* ===== Status dot ===== */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #26E994;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ===== Footer from real CSS ===== */
+.footer-block {
+  border-radius: 8px;
+  padding: 5.6rem 4rem 4rem;
+  color: #26E994;
+  background: lab(13.0536% -10.7839 -5.5266);
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 749px) {
+  .footer-block {
+    padding: 3.2rem 1.6rem 1.6rem;
+  }
+}
+
+/* ===== Newsletter from real CSS ===== */
+.newsletter {
+  position: relative;
+}
+
+.newsletter form {
+  padding-bottom: 32px;
+  position: relative;
+}
+
+.newsletter input {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 88, 65, 0.3);
+  height: 5rem;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  color: #ff5841;
+}
+
+.newsletter input::placeholder {
+  color: rgba(255, 88, 65, 0.5);
+}
+
+.newsletter .form-label {
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: -0.24px;
+  line-height: 1.33;
+  margin-bottom: 0.8rem;
+  display: block;
+  color: #ff5841;
+}
+
+/* ===== Button system ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 9999px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  white-space: nowrap;
+  border: none;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #26E994;
+  color: #0A1114;
+}
+.btn-primary:hover {
+  background: #1FD685;
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: #0A1114;
+  border: 1px solid rgba(10, 17, 20, 0.3);
+}
+.btn-outline-dark:hover {
+  border-color: #0A1114;
+  color: #0A1114;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: rgba(233, 237, 242, 0.6);
+  border: 1px solid rgba(233, 237, 242, 0.15);
+}
+.btn-outline-light:hover {
+  border-color: #26E994;
+  color: #26E994;
+}
+
+.btn-filled-dark {
+  background: lab(13.0536% -10.7839 -5.5266);
+  color: #26E994;
+}
+.btn-filled-dark:hover {
+  background: #114549;
+}
+
+/* ===== How it works cards ===== */
+.hiw-card {
+  background: transparent;
+  transition: background 0.4s cubic-bezier(0.215, 0.61, 0.355, 1),
+              color 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.hiw-icon {
+  width: clamp(100px, 35vw, 280px);
+  height: clamp(100px, 35vw, 280px);
+  transition: transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.hiw-icon .hiw-icon-base,
+.hiw-icon .hiw-icon-hover {
+  transition: opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.hiw-card:hover .hiw-icon {
+  transform: scale(1.04);
+}
+
+.hiw-card:hover .hiw-icon .hiw-icon-base {
+  opacity: 0;
+}
+
+.hiw-card:hover .hiw-icon .hiw-icon-hover {
+  opacity: 1 !important;
+}
+
+/* ===== Core Mechanism Section ===== */
+.cm-word.cm-visible {
+  opacity: 1 !important;
+}
+
+.cm-card-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.cm-card-fade.cm-card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.newsletter .form-submit {
+  background: #ff5841;
+  border: 0;
+  border-radius: 24px;
+  color: #202020;
+  cursor: pointer;
+  height: 48px;
+  right: 0;
+  position: absolute;
+  top: 0;
+  width: 100px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
